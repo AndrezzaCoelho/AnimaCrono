@@ -1,10 +1,9 @@
 name: Deploy GitHub Pages
-
 on:
   push:
     branches:
-      - principal
-
+      - main
+  workflow_dispatch:
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -18,28 +17,24 @@ jobs:
     steps:
       - name: Checkout Código
         uses: actions/checkout@v4
-
       - name: Instalar o pnpm
         uses: pnpm/action-setup@v3
         with:
           version: 9
-
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'pnpm'
-
       - name: Instalar Dependências
         run: pnpm install
-
       - name: Build do Projeto
         run: pnpm run build
-
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
       - name: Upload do Artefato
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-
       - name: Deploy para o GitHub Pages
         uses: actions/deploy-pages@v4
