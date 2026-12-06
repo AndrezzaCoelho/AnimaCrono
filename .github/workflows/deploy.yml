@@ -30,6 +30,8 @@ jobs:
         run: pnpm install
       - name: Build do Projeto
         run: pnpm run build
+        env:
+          VITE_API_KEY: ${{ secrets.VITE_API_KEY }}
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Upload do Artefato
