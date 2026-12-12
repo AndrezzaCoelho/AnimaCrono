@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Home from '../pages/Home/Home'
 import Movie from '../pages/Movie/Movie'
 import Login from '../pages/Login/Login'
@@ -15,6 +15,8 @@ export default function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/cadastro" element={<Cadastro />} />
       <Route path="/perfil" element={<Perfil />} />
+      {/* Rotas ainda sem página (ex.: /series, /filmes, /minha-lista) voltam para a Home em vez de tela em branco */}
+      <Route path="*" element={<Navigate to="/" replace />} />
       {/* Definir outras rotas aqui */}
     </Routes>
   )
