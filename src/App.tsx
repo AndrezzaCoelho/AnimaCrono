@@ -1,4 +1,4 @@
-import { BrowserRouter, useLocation } from 'react-router-dom'
+import { HashRouter, useLocation } from 'react-router-dom'
 import Header from './components/Header/header'
 import Footer from './components/Footer/Footer'
 import AppRoutes from './routes/AppRoutes'
@@ -34,10 +34,13 @@ function AppContent() {
 }
 
 function App() {
+  // HashRouter: o site fica num subcaminho do GitHub Pages (/AnimaCrono/).
+  // Com BrowserRouter sem basename nenhuma rota casava e a área principal
+  // ficava em branco; com hash, navegação e recarregamento funcionam no Pages.
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AppContent />
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
